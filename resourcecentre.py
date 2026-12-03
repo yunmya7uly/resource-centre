@@ -32,102 +32,23 @@ def menu():
     return choice
 
 
-def go():
-    x = menu()
-    while x != 0:
-
-        if x == 1:
-            print("")
-            print("==============================================")
-            print("Add an item")
-            print("==============================================")
-            print("Item types:")
-            print("1. Digital Camera")
-            print("2. Laptop")
-            item_type = int(input("Enter option to select item type >"))
-            if item_type == 1:
-                tag = input("Enter asset tag >")
-                desc = input("Enter description >")
-                cameras.append([tag, desc, "Yes", ""])
-                print("Digital camera added.")
-            elif item_type == 2:
-                tag = input("Enter asset tag >")
-                desc = input("Enter description >")
-                laptops.append([tag, desc, "Yes", ""])
-                print("Laptop added.")
-            else:
-                print("Invalid item type.")
-
-        elif x == 2:
-            print_header("Add an item")
-            for i in cameras:
-                if i[2] == "Yes":
-                    print(i[0], i[1])
-            for i in laptops:
-                if i[2] == "Yes":
-                    print(i[0], i[1])
-
-        elif x == 3:
-            print_header("Add an item")
-            print("Item types:")
-            print("1. Digital Camera")
-            print("2. Laptop")
-            item_type = int(input("Enter option to select item type >"))
-            if item_type == 1:
-                for i in cameras:
-                    if i[2] == "Yes":
-                        print(i[0], i[1])
-                tag = input("Enter asset tag >")
-                due_date = input("Enter due date >")
-                for i in cameras:
-                    if i[0] == tag:
-                        if i[2] == "Yes":
-                            i[2] = "No"
-                            i[3] = due_date
-                            print("Camera", tag, "loaned out.")
-            elif item_type == 2:
-                for i in laptops:
-                    if i[2] == "Yes":
-                        print(i[0], i[1])
-                tag = input("Enter asset tag >")
-                due_date = input("Enter due date >")
-                for i in laptops:
-                    if i[0] == tag:
-                        if i[2] == "Yes":
-                            i[2] = "No"
-                            i[3] = due_date
-                            print("Laptop", tag, "loaned out.")
-            else:
-                print("Invalid item type.")
-
-        elif x == 4:
-            print_header("Add an item")
-            print("Item types:")
-            print("1. Digital Camera")
-            print("2. Laptop")
-            item_type = int(input("Enter option to select item type >"))
-            if item_type == 1:
-                tag = input("Enter asset tag >")
-                for i in cameras:
-                    if i[0] == tag:
-                        i[2] = "Yes"
-                        i[3] = ""
-                        print("Camera", tag, "returned.")
-            elif item_type == 2:
-                tag = input("Enter asset tag >")
-                for i in laptops:
-                    if i[0] == tag:
-                        i[2] = "Yes"
-                        i[3] = ""
-                        print("Laptop", tag, "returned.")
-            else:
-                print("Invalid item type.")
-
-        else:
-            print("Invalid choice.")
-
-        x = menu()
-
+def go(): 
+    choice = menu() 
+    while choice != 0: 
+        if choice == 1: 
+            add_item() 
+        elif choice == 2: 
+            display_items() 
+        elif choice == 3: 
+            loan_item() 
+        elif choice == 4: 
+            return_item() 
+        elif choice == 5: 
+            display_counts() 
+        else: 
+            print("Invalid choice.") 
+        choice = menu() 
+ 
     print("Good bye.")
 
 
